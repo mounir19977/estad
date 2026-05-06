@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأستاذ منير باوه | خبير مقارنة الأديان والذكاء الاصطناعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --deep: #0D0D0D;
+    --ink: #111118;
+    --parchment: #F5F0E8;
+    --parchment-dark: #E8E0CC;
+    --emerald: #1A4A3A;
+    --emerald-light: #2D7A5A;
+    --crimson: #8B1A1A;
+    --text-light: #D4C9A8;
+    --text-mid: #9A8E6E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(13,13,13,0.98), transparent);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-logo {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; right: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 30%, rgba(26,74,58,0.12) 0%, transparent 60%),
+      linear-gradient(135deg, #0D0D0D 0%, #111118 50%, #0A0A10 100%);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px);
+  }
+
+  /* Islamic geometric ornament SVG */
+  .hero-ornament {
+    position: absolute;
+    left: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    opacity: 0.04;
+    animation: spinSlow 60s linear infinite;
+  }
+
+  @keyframes spinSlow {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to { transform: translateY(-50%) rotate(360deg); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-text { animation: fadeInRight 1s ease both; }
+
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    padding: 0.4rem 1.2rem;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.2;
+    color: var(--parchment);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name span {
+    display: block;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--text-light);
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    transition: all 0.3s;
+  }
+
+  .tag:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--deep);
+    padding: 0.8rem 2rem;
+    border: none;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--gold);
+    padding: 0.8rem 2rem;
+    border: 1px solid rgba(201,168,76,0.4);
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+  }
+
+  /* Hero visual side */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInLeft 1s ease 0.3s both;
+  }
+
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .profile-frame {
+    position: relative;
+    width: 320px;
+    height: 380px;
+  }
+
+  .profile-frame::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, var(--gold), transparent, var(--emerald-light), transparent, var(--gold));
+    border-radius: 4px;
+    animation: rotateBorder 4s linear infinite;
+  }
+
+  @keyframes rotateBorder {
+    from { background-position: 0% 0%; }
+    to { background-position: 200% 200%; }
+  }
+
+  .profile-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #1A1A22 0%, #111118 100%);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .profile-avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--emerald));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Amiri', serif;
+    font-size: 3rem;
+    color: var(--gold-light);
+    border: 3px solid rgba(201,168,76,0.4);
+    position: relative;
+  }
+
+  .profile-avatar::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,168,76,0.3);
+    animation: spinSlow 20s linear infinite;
+  }
+
+  .profile-name-card {
+    text-align: center;
+  }
+
+  .profile-name-card h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+  }
+
+  .profile-name-card p {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    margin-top: 0.3rem;
+  }
+
+  .profile-stats {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--text-mid);
+  }
+
+  /* ─── DIVIDER ─── */
+  .ornate-divider {
+    text-align: center;
+    padding: 2rem;
+    color: rgba(201,168,76,0.4);
+    font-family: 'Scheherazade New', serif;
+    font-size: 2rem;
+    letter-spacing: 1em;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 4rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--parchment);
+    line-height: 1.3;
+  }
+
+  .section-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 1.5rem auto 0;
+  }
+
+  /* ─── EXPERTISE CARDS ─── */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .expertise-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: default;
+  }
+
+  .expertise-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 40px 40px 0;
+    border-color: transparent rgba(201,168,76,0.2) transparent transparent;
+    transition: all 0.3s;
+  }
+
+  .expertise-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.04);
+    transform: translateY(-4px);
+  }
+
+  .expertise-card:hover::before {
+    border-color: transparent var(--gold) transparent transparent;
+  }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+
+  /* ─── ARTICLES ─── */
+  .articles-section {
+    background: rgba(255,255,255,0.01);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 5rem 0;
+  }
+
+  .articles-section > div {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 0;
+  }
+
+  .article-card {
+    background: rgba(13,13,13,0.8);
+    border: 1px solid rgba(201,168,76,0.12);
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .article-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+
+  .article-banner {
+    height: 8px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+  }
+
+  .article-content {
+    padding: 2rem;
+  }
+
+  .article-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: center;
+  }
+
+  .article-category {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold);
+    padding: 0.2rem 0.7rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .article-date {
+    color: var(--text-mid);
+    font-size: 0.78rem;
+  }
+
+  .article-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--parchment);
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .article-excerpt {
+    font-size: 0.86rem;
+    color: var(--text-mid);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .article-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 1rem;
+  }
+
+  .read-more {
+    color: var(--gold);
+    font-size: 0.82rem;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .read-more:hover { color: var(--gold-light); }
+
+  .read-time {
+    color: var(--text-mid);
+    font-size: 0.75rem;
+  }
+
+  /* ─── ARTICLE MODAL ─── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal-box {
+    background: #111118;
+    border: 1px solid rgba(201,168,76,0.25);
+    max-width: 760px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 3rem;
+    position: relative;
+    animation: modalIn 0.4s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background: none;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+
+  .modal-close:hover { background: rgba(201,168,76,0.1); }
+
+  .modal-category {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+  }
+
+  .modal-title {
+    font-family: 'Amiri', serif;
+    font-size: 2rem;
+    color: var(--parchment);
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .modal-body {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 2;
+  }
+
+  .modal-body p { margin-bottom: 1.2rem; }
+
+  .modal-body h3 {
+    font-family: 'Amiri', serif;
+    color: var(--gold-light);
+    font-size: 1.2rem;
+    margin: 2rem 0 0.8rem;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-sidebar {
+    position: sticky;
+    top: 100px;
+  }
+
+  .about-quote {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    line-height: 1.8;
+    border-right: 3px solid var(--gold);
+    padding-right: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .about-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .info-item {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .info-label {
+    color: var(--text-mid);
+    min-width: 80px;
+  }
+
+  .info-value { color: var(--text-light); }
+
+  .about-body {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 2;
+  }
+
+  .about-body p { margin-bottom: 1.5rem; }
+
+  .about-body h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .skill-badge {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold-light);
+    padding: 0.35rem 1rem;
+    font-size: 0.8rem;
+    border-radius: 2px;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    text-align: center;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+      rgba(255,255,255,0.01);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    padding: 5rem 4rem;
+  }
+
+  .contact-desc {
+    color: var(--text-mid);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold-light);
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: all 0.3s;
+  }
+
+  .contact-link:hover {
+    background: rgba(201,168,76,0.12);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080808;
+    border-top: 1px solid rgba(201,168,76,0.12);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    color: var(--text-mid);
+    font-size: 0.82rem;
+  }
+
+  footer .footer-logo {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* ─── SCROLL ANIMATION ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-content { grid-template-columns: 1fr; padding: 0 1.5rem; text-align: center; }
+    .hero-visual { display: none; }
+    .hero-tags { justify-content: center; }
+    .hero-cta { justify-content: center; }
+    section { padding: 3rem 1.5rem; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-sidebar { position: static; }
+    .articles-section > div { padding: 0 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">م. ب</div>
+  <ul class="nav-links">
+    <li><a href="#expertise">التخصصات</a></li>
+    <li><a href="#articles">المقالات</a></li>
+    <li><a href="#about">نبذة</a></li>
+    <li><a href="#contact">التواصل</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+
+  <svg class="hero-ornament" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="200,10 390,390 10,390" fill="none" stroke="currentColor" stroke-width="1"/>
+    <polygon points="200,390 10,10 390,10" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle cx="200" cy="200" r="180" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle cx="200" cy="200" r="120" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <polygon points="200,50 350,350 50,350" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <polygon points="200,350 350,50 50,50" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="60" fill="none" stroke="currentColor" stroke-width="1"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">✦ مفكر &nbsp;·&nbsp; باحث &nbsp;·&nbsp; خبير ✦</div>
+      <h1 class="hero-name">
+        الأستاذ<br>
+        <span>منير باوه</span>
+      </h1>
+      <p class="hero-title">
+        متخصص في مقارنة الأديان والفلسفة الإسلامية<br>
+        خبير في الذكاء الاصطناعي والتجارة الإلكترونية والدروب شيبينغ
+      </p>
+      <div class="hero-tags">
+        <span class="tag">🕌 مقارنة الأديان</span>
+        <span class="tag">🤖 الذكاء الاصطناعي</span>
+        <span class="tag">🛒 التجارة الإلكترونية</span>
+        <span class="tag">📦 الدروب شيبينغ</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#articles" class="btn-primary">اقرأ المقالات</a>
+        <a href="#contact" class="btn-secondary">تواصل معي</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="profile-frame">
+        <div class="profile-inner">
+          <div class="profile-avatar">م</div>
+          <div class="profile-name-card">
+            <h3>منير باوه</h3>
+            <p>باحث ومفكر إسلامي</p>
+          </div>
+          <div class="profile-stats">
+            <div class="stat">
+              <span class="stat-num">+15</span>
+              <span class="stat-label">سنوات خبرة</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">+50</span>
+              <span class="stat-label">مقالة</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">3</span>
+              <span class="stat-label">تخصصات</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="ornate-divider">❧ ✦ ❧</div>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-header reveal">
+    <span class="section-label">مجالات التخصص</span>
+    <h2 class="section-title">ثلاثة مجالات<br>في خدمتك</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="expertise-grid">
+    <div class="expertise-card reveal">
+      <span class="card-icon">🕌</span>
+      <h3 class="card-title">مقارنة الأديان</h3>
+      <p class="card-desc">دراسة أكاديمية معمّقة للأديان الإبراهيمية والشرقية والفلسفات الكبرى، مع تحليل مقارن موضوعي يكشف نقاط التلاقي والاختلاف ويرسّخ الفهم المشترك بين الحضارات.</p>
+    </div>
+    <div class="expertise-card reveal">
+      <span class="card-icon">🤖</span>
+      <h3 class="card-title">الذكاء الاصطناعي</h3>
+      <p class="card-desc">توظيف تقنيات الذكاء الاصطناعي الحديثة في خدمة البحث العلمي والتجارة الرقمية، مع تقديم استشارات متخصصة حول نماذج اللغة الكبيرة وأتمتة الأعمال.</p>
+    </div>
+    <div class="expertise-card reveal">
+      <span class="card-icon">🛒</span>
+      <h3 class="card-title">التجارة الإلكترونية والدروب شيبينغ</h3>
+      <p class="card-desc">بناء وتطوير متاجر إلكترونية ناجحة، واحتراف نماذج الدروب شيبينغ المربحة، مع استراتيجيات التسويق الرقمي وإدارة سلاسل التوريد عن بُعد بكفاءة عالية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<div class="articles-section" id="articles">
+  <div>
+    <div class="section-header reveal">
+      <span class="section-label">الدراسات والأبحاث</span>
+      <h2 class="section-title">مقالات في<br>مقارنة الأديان</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="articles-grid">
+
+      <div class="article-card reveal" onclick="openModal(0)">
+        <div class="article-banner"></div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span class="article-category">الأديان الإبراهيمية</span>
+            <span class="article-date">مارس 2025</span>
+          </div>
+          <h3 class="article-title">الإسلام والمسيحية واليهودية: جذر واحد وأفرع متعددة</h3>
+          <p class="article-excerpt">دراسة تحليلية مقارنة تكشف التقاطعات العقدية العميقة بين الديانات الإبراهيمية الثلاث، وكيف تشترك في منطلقات التوحيد رغم تباين الشرائع والتفسيرات...</p>
+          <div class="article-footer">
+            <a class="read-more" href="#">اقرأ المقالة ←</a>
+            <span class="read-time">⏱ 8 دقائق قراءة</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card reveal" onclick="openModal(1)">
+        <div class="article-banner" style="background: linear-gradient(90deg, #1A4A3A, #2D7A5A, #1A4A3A);"></div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span class="article-category" style="background:rgba(26,74,58,0.2);border-color:rgba(45,122,90,0.3);color:#4CAF82;">الفلسفة الشرقية</span>
+            <span class="article-date">يناير 2025</span>
+          </div>
+          <h3 class="article-title">البوذية والإسلام: مفهوم التحرر الروحي بين الشريعة والنيرفانا</h3>
+          <p class="article-excerpt">مقاربة فلسفية تستجلي مفهوم الخلاص والتحرر في كلٍّ من البوذية والإسلام، مع وقفة عند تصورات الغاية الإنسانية العليا في كلا التقليدين الروحيين العظيمين...</p>
+          <div class="article-footer">
+            <a class="read-more" style="color:#4CAF82;" href="#">اقرأ المقالة ←</a>
+            <span class="read-time">⏱ 10 دقائق قراءة</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card reveal" onclick="openModal(2)">
+        <div class="article-banner" style="background: linear-gradient(90deg, #8B1A1A, #C44A4A, #8B1A1A);"></div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span class="article-category" style="background:rgba(139,26,26,0.2);border-color:rgba(196,74,74,0.3);color:#E07070;">الدراسات المقارنة</span>
+            <span class="article-date">نوفمبر 2024</span>
+          </div>
+          <h3 class="article-title">الهندوسية والإسلام: الواحدية والتعددية في ضوء المنهج المقارن</h3>
+          <p class="article-excerpt">استعراض جريء للحوار بين التصور الإسلامي للتوحيد الصارم والتعددية الإلهية في الميراث الهندوسي، مع مراجعة نقدية لأوجه اللقاء وحدود الاختلاف...</p>
+          <div class="article-footer">
+            <a class="read-more" style="color:#E07070;" href="#">اقرأ المقالة ←</a>
+            <span class="read-time">⏱ 12 دقائق قراءة</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card reveal" onclick="openModal(3)">
+        <div class="article-banner" style="background: linear-gradient(90deg, #2C3E6E, #4A5FA0, #2C3E6E);"></div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span class="article-category" style="background:rgba(44,62,110,0.3);border-color:rgba(74,95,160,0.4);color:#8AA0D0;">الأخلاق المقارنة</span>
+            <span class="article-date">سبتمبر 2024</span>
+          </div>
+          <h3 class="article-title">الأخلاق والقيم الإنسانية عبر الأديان الكبرى: رؤية شمولية</h3>
+          <p class="article-excerpt">بحث في المشتركات الأخلاقية الكونية التي تجمع الإسلام والمسيحية واليهودية والبوذية والهندوسية، وكيف تُشكّل هذه الأديان وعي الإنسان بالخير والعدل والرحمة...</p>
+          <div class="article-footer">
+            <a class="read-more" style="color:#8AA0D0;" href="#">اقرأ المقالة ←</a>
+            <span class="read-time">⏱ 9 دقائق قراءة</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-label">من أنا</span>
+    <h2 class="section-title">نبذة عن الأستاذ<br>منير باوه</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-sidebar reveal">
+      <div class="about-quote">
+        "العلم نور، والحوار بين الحضارات طريق السلام الحقيقي"
+      </div>
+      <div class="about-info">
+        <div class="info-item">
+          <span class="info-label">التخصص:</span>
+          <span class="info-value">مقارنة الأديان</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">الخبرة:</span>
+          <span class="info-value">+15 سنة</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">اللغات:</span>
+          <span class="info-value">العربية، الفرنسية، الإنجليزية</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">التواصل:</span>
+          <span class="info-value">متاح للمحاضرات والاستشارات</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-body reveal">
+      <h3>من هو منير باوه؟</h3>
+      <p>باحث أكاديمي جزائري متخصص في مقارنة الأديان والفلسفة الدينية، يجمع بين الدراسة المعمّقة للأديان الكبرى وتوظيف أدوات الذكاء الاصطناعي في خدمة البحث العلمي والتعليم الرقمي.</p>
+      <p>على مدار أكثر من خمسة عشر عامًا، أسهم الأستاذ منير في نشر ثقافة الحوار بين الحضارات والأديان من خلال المقالات الأكاديمية والمحاضرات والمؤتمرات العلمية، مؤمنًا بأن الفهم المتبادل بين أتباع الأديان المختلفة هو الطريق الأمثل لبناء مجتمع إنساني متماسك.</p>
+      <p>في السياق الرقمي، يعمل الأستاذ منير باوه كخبير في مجال الذكاء الاصطناعي والتجارة الإلكترونية، مقدّمًا استشارات لرواد الأعمال الراغبين في توظيف التقنيات الحديثة لبناء مشاريع ناجحة في عصر الاقتصاد الرقمي.</p>
+
+      <h3>المهارات والتخصصات</h3>
+      <div class="skills-list">
+        <span class="skill-badge">الأديان الإبراهيمية</span>
+        <span class="skill-badge">الفلسفة الإسلامية</span>
+        <span class="skill-badge">البوذية والهندوسية</span>
+        <span class="skill-badge">الحوار بين الأديان</span>
+        <span class="skill-badge">نماذج اللغة الكبيرة</span>
+        <span class="skill-badge">أتمتة الأعمال</span>
+        <span class="skill-badge">متاجر Shopify</span>
+        <span class="skill-badge">Dropshipping</span>
+        <span class="skill-badge">التسويق الرقمي</span>
+        <span class="skill-badge">Amazon FBA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="section-header reveal">
+    <span class="section-label">التواصل</span>
+    <h2 class="section-title">هل لديك سؤال<br>أو استفسار؟</h2>
+    <div class="section-line"></div>
+  </div>
+  <p class="contact-desc reveal">
+    سواء كنت باحثًا في مجال مقارنة الأديان، أو رائد أعمال يسعى لبناء مشروع رقمي ناجح — الأستاذ منير باوه في خدمتك
+  </p>
+  <div class="contact-links reveal">
+    <a href="mailto:mounir.baouah@example.com" class="contact-link">✉️ البريد الإلكتروني</a>
+    <a href="#" class="contact-link">📱 واتساب</a>
+    <a href="#" class="contact-link">🎥 يوتيوب</a>
+    <a href="#" class="contact-link">📘 فيسبوك</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 الأستاذ منير باوه — جميع الحقوق محفوظة</p>
+  <div class="footer-logo">منير باوه</div>
+  <p>صُمِّم بعناية واحترام</p>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-category" id="modal-cat"></div>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const articles = [
+  {
+    cat: "الأديان الإبراهيمية",
+    title: "الإسلام والمسيحية واليهودية: جذر واحد وأفرع متعددة",
+    body: `
+      <p>تقف الديانات الإبراهيمية الثلاث — الإسلام والمسيحية واليهودية — على أرضية مشتركة عميقة الجذور؛ إذ تستند جميعها إلى إرث النبوة الإبراهيمية، وتؤمن بإله واحد خالق، وتُعلي من شأن الوحي والكتاب المقدس كمصدر للهداية الإلهية.</p>
+      <h3>المنطلقات المشتركة</h3>
+      <p>يجمع الديانات الثلاث الإيمانُ بالله الواحد الأحد، وبالأنبياء والرسل، وباليوم الآخر والحساب. كلها تؤكد على قيم العدل والرحمة والحب، وتدعو إلى معاملة الآخرين بالإنصاف والكرامة. كما تشترك في تعظيم إبراهيم الخليل عليه السلام باعتباره أبًا روحيًا مشتركًا.</p>
+      <h3>نقاط الاختلاف</h3>
+      <p>غير أن الاختلاف يظهر جليًّا في مسألة الطبيعة الإلهية؛ فالإسلام يرفض أي تصور يُشرك بالله أو يُجسّده، بينما تعتقد المسيحية بعقيدة التثليث وتجسّد الله في المسيح. أما اليهودية فترفض المسيحية والإسلام معًا وتعتبر نفسها الشريعة الإلهية الأصلية الموجّهة لشعب مختار.</p>
+      <h3>أهمية الحوار</h3>
+      <p>في عالم تتصاعد فيه التوترات والصراعات المرتبطة بالهوية الدينية، يغدو الحوار البنّاء بين أتباع هذه الأديان ضرورة حضارية ملحّة. الفهم المشترك لا يعني التطابق، بل يعني القدرة على التعايش والاحترام والتعاون الإنساني رغم الاختلاف.</p>
+    `
+  },
+  {
+    cat: "الفلسفة الشرقية",
+    title: "البوذية والإسلام: مفهوم التحرر الروحي بين الشريعة والنيرفانا",
+    body: `
+      <p>يقف الباحث في الفلسفة المقارنة أمام مفارقة مثيرة حين يتأمل مفهوم الخلاص والتحرر في البوذية والإسلام؛ فرغم الاختلاف الظاهر في المصطلحات والمناهج، ثمة قواسم مشتركة عميقة تحتاج إلى تأمل ودراسة جادة.</p>
+      <h3>النيرفانا والجنة: غايتان متباينتان</h3>
+      <p>تسعى البوذية إلى النيرفانا — حالة انطفاء الرغبات والتحرر من دورة الموت والولادة (سامسارا). في المقابل، يسعى المسلم إلى رضوان الله والجنة كغاية إيمانية. الفارق الجوهري أن الإسلام يُبقي على الذات الفردية في بُعدها الأخروي، بينما تتجه البوذية إلى تجاوز الأنا وذوبانها في حالة التحرر المطلق.</p>
+      <h3>الأخلاق والزهد: أرضية مشتركة</h3>
+      <p>كلا الديانتين تدعوان إلى الزهد في متاع الدنيا، والتحكم في الرغبات والأهواء، وتربية النفس على الفضيلة والرحمة. الإسلام يُقدّم ذلك في سياق عبودية لله والتزام شرعي، أما البوذية فتُقدّمه بوصفه طريقًا عقليًا تأمليًا للتنوير الذاتي.</p>
+      <h3>قيمة الحوار البوذي الإسلامي</h3>
+      <p>في مناطق واسعة من جنوب شرق آسيا والصين وجزر الملايو، تعايش المسلمون والبوذيون قرونًا طويلة في سلام، مما يُثبت أن اللقاء ممكن والتعاون الإنساني قائم متى تجاوز الطرفان حواجز الجهل والتعصب الأعمى.</p>
+    `
+  },
+  {
+    cat: "الدراسات المقارنة",
+    title: "الهندوسية والإسلام: الواحدية والتعددية في ضوء المنهج المقارن",
+    body: `
+      <p>لا يوجد في عالم الأديان حوار أكثر تعقيدًا وثراءً في آن من الحوار بين الإسلام والهندوسية؛ إذ يجمعهما تاريخ طويل من التفاعل والتأثير المتبادل في شبه القارة الهندية، ويفصل بينهما اختلاف جوهري في التصور العقدي.</p>
+      <h3>التوحيد والتعددية: الخلاف الجذري</h3>
+      <p>يقوم الإسلام على مبدأ التوحيد الصارم: "قل هو الله أحد"، لا شريك له ولا صاحبة ولا ولد. في المقابل، تقدم الهندوسية مشهدًا عقديًا متعدد الأوجه؛ إذ تجمع بين التوحيد الفلسفي العالي (الأدفيتا فيدانتا) والتعددية الآلهية الشعبية، مما يجعل مقارنتها بالإسلام مسألة دقيقة متشعبة.</p>
+      <h3>نقاط التقاء مدهشة</h3>
+      <p>الفلسفة الهندوسية الوحدانية — لا سيما مدرسة الأدفيتا لشانكارا — تتقارب في بعض وجوهها مع مفهوم الوحدة المطلقة في الميراث الصوفي الإسلامي، خاصة عند المتكلمين والفلاسفة الذين ناقشوا وحدة الوجود وعلاقة الخالق بالمخلوق.</p>
+      <h3>التجربة التاريخية</h3>
+      <p>من الأندلس إلى الهند، أثمرت اللقاءات بين الحضارتين عن تراث معرفي عظيم في الفلسفة والعلوم والفنون. ابن رشد ترجم أرسطو، وأثّر ذلك في التفكير الهندوسي المدرسي، كما أن التصوف الإسلامي في الهند تأثّر وأثّر في التقاليد الروحية الهندوسية.</p>
+    `
+  },
+  {
+    cat: "الأخلاق المقارنة",
+    title: "الأخلاق والقيم الإنسانية عبر الأديان الكبرى: رؤية شمولية",
+    body: `
+      <p>حين تتجاوز الدراسة المقارنة للأديان نقاط الخلاف العقدي لتصل إلى المنظومة الأخلاقية والقيمية، يجد الباحث أمامه كنزًا من المشتركات الإنسانية التي تجمع الملايين من البشر على اختلاف إيماناتهم وانتماءاتهم الدينية.</p>
+      <h3>القاعدة الذهبية الكونية</h3>
+      <p>في كل دين كبير نجد صياغة لما يُعرف بـ"القاعدة الذهبية": أن تُعامل الآخرين كما تُحب أن يُعاملوك. في الإسلام: "لا يؤمن أحدكم حتى يُحب لأخيه ما يحب لنفسه". في المسيحية: "أَحبوا قريبك كنفسك". في البوذية: "لا تؤذِ الآخرين بما يُؤلمك". هذه القاعدة وحدها كافية لبناء حضارة إنسانية قائمة على العدل والتكامل.</p>
+      <h3>الرحمة والعطاء</h3>
+      <p>الإسلام يُكرّس الرحمة في أسماء الله الحسنى: "الرحمن الرحيم". المسيحية تضع المحبة في قلب رسالتها الإنجيلية. البوذية تُقدّم الكارونا (الشفقة الكونية) كغاية روحية عليا. الهندوسية تدعو إلى الأهيمسا (اللاعنف والرحمة بكل الكائنات). كلها تصبّ في نهر واحد من القيم الإنسانية الكبرى.</p>
+      <h3>نحو أخلاق إنسانية مشتركة</h3>
+      <p>الفيلسوف هانس كونغ حين دعا إلى "أخلاق عالمية" لم يكن يدعو إلى دين عالمي واحد، بل إلى استخلاص هذا المشترك الأخلاقي الإنساني الذي يُشكّل أرضية صلبة للتعاون والسلام في عالم متعدد ومتنوع. وهذا بالضبط ما تسعى إليه دراسات مقارنة الأديان في أفضل صورها.</p>
+    `
+  }
+];
+
+function openModal(i) {
+  const a = articles[i];
+  document.getElementById('modal-cat').textContent = a.cat;
+  document.getElementById('modal-title').textContent = a.title;
+  document.getElementById('modal-body').innerHTML = a.body;
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 100);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
